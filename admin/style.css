@@ -1,0 +1,371 @@
+/* Reset and base styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* HEADER */
+.header {
+    background-color: #34495e;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.header h1 {
+    font-size: 22px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logout-btn {
+    background-color: #2da9de;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #2b84c0;
+}
+
+/* SIDEBAR */
+.side-bar {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 240px;
+    height: calc(100vh - 65px);
+    background-color: #2c3e50;
+    color: white;
+    overflow-y: auto;
+}
+
+.side-bar .user-p {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #34495e;
+}
+
+.side-bar .user-p img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.side-bar .user-p h4 {
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+.side-bar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.side-bar ul li a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid #34495e;
+    transition: background 0.3s ease;
+}
+
+.side-bar ul li a:hover {
+    background-color: #1abc9c;
+}
+
+.side-bar ul .submenu {
+    display: none;
+    background-color: #34495e;
+}
+
+.side-bar li:hover .submenu {
+    display: block;
+}
+
+.side-bar ul .submenu li a {
+    padding-left: 40px;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    margin-left: 240px;
+    padding: 100px 30px 30px 30px;
+}
+
+/* DASHBOARD BOXES */
+.dashboard-boxes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.box {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    flex: 1 1 250px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+}
+
+.box .icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.students .icon { color: #3498db; }
+.teachers .icon { color: #e67e22; }
+.classes .icon { color: #9b59b6; }
+
+
+.box h3 {
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.box p {
+    font-size: 16px;
+    color: #555;
+}
+
+/* FORM STYLING */
+form {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 10px;
+    max-width: 700px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: border 0.3s;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+form button {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+form button:hover {
+    background-color: #2980b9;
+}
+
+/* SUCCESS MESSAGE */
+.main-content p {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px;
+    border-left: 4px solid #28a745;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .side-bar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .container {
+        margin-left: 0;
+        padding: 100px 15px 30px 15px;
+    }
+
+    .dashboard-boxes {
+        flex-direction: column;
+    }
+
+    form {
+        padding: 20px;
+    }
+}
+
+    /* ==== VIEW STUDENTS ==== */
+
+/* Page title */
+.main-content h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+/* Filter Form */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+form input[type="text"],
+form select {
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    min-width: 200px;
+    background-color: #fff;
+    transition: border 0.3s ease;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+form button {
+    padding: 10px 16px;
+    font-size: 15px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+form button:hover {
+    background-color: #2980b9;
+}
+
+/* Table Style */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+table th {
+    background-color: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+table tr:hover {
+    background-color: #f8f8f8;
+}
+
+/* Action Links */
+table td a {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: 500;
+    margin-right: 5px;
+    transition: color 0.2s ease;
+}
+
+table td a:hover {
+    color: #1d6fa5;
+    text-decoration: underline;
+}
+
+/* Message Box */
+.main-content p {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px 15px;
+    border-left: 5px solid #28a745;
+    border-radius: 4px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* No Data Row */
+table td[colspan] {
+    text-align: center;
+    font-style: italic;
+    color: #777;
+    padding: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    form input,
+    form select,
+    form button {
+        width: 100%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+
